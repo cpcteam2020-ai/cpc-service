@@ -1,0 +1,17 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#002969"><title>CPC-Service · ขอใช้บริการผ่าน LINE</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#edf6f8;color:#17354d;font:16px/1.8 system-ui,sans-serif}main{max-width:520px;background:white;border:1px solid #dbe7ed;border-radius:22px;padding:32px;box-shadow:0 16px 60px #00356810}small{color:#518779;letter-spacing:1px}h1{font-size:26px;font-weight:600;line-height:1.6}p{color:#587083}a{display:block;background:#002969;color:white;text-decoration:none;padding:14px;border-radius:10px;text-align:center;margin:24px 0}a[hidden]{display:none}a:focus-visible{outline:3px solid #20bca1;outline-offset:4px}</style></head><body data-line-entry="true"><main><small>CPC-SERVICE</small><h1>ขอใช้บริการ<br>ประชาสัมพันธ์และสื่อสารองค์กร</h1><p id="line-entry-status" role="status">กำลังเปิดหน้าขอใช้บริการ… กรอกและส่งคำขอได้ในหน้าเดียว</p><a id="line-request-link" hidden target="_self">เปิดหน้าขอใช้บริการ</a><noscript>กรุณาเปิด JavaScript หรือเปิดลิงก์หน้าขอใช้บริการที่ผู้ดูแลส่งให้โดยตรง</noscript></main><script src="config.js"></script><script>/* LINE's webview cannot reliably open the Pages bridge popup.
+   Open the owner-deployed request form before the user starts entering data. */
+(()=>{
+ 'use strict';
+ const explicit=document.body.dataset.lineEntry==='true';
+ const pagesRequest=document.body.dataset.deployment==='github-pages'&&document.body.dataset.page==='home';
+ if(!explicit&&(!pagesRequest||!/\bLine\/[0-9]/i.test(navigator.userAgent||'')))return;
+ const target=globalThis.CPC_PAGES_CONFIG?.requestBackend;
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(target||'')){
+  const status=document.getElementById('line-entry-status');if(status)status.textContent='กรุณาตั้งค่าลิงก์หน้าขอใช้บริการใน config.js หรือติดต่อผู้ดูแลระบบ';
+  return;
+ }
+ const link=document.getElementById('line-request-link');if(link){link.href=target;link.hidden=false;}
+ // No form data, credentials, bridge parameters or query strings are forwarded.
+ try{location.replace(target);}catch(e){/* The visible same-tab link remains available. */}
+})();
+</script></body></html>
